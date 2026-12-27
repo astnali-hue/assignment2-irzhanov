@@ -1,0 +1,61 @@
+﻿{
+  "info": {
+    "name": "Assignment 2 - Tasks API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "GET /", "request": { "method": "GET", "url": "http://localhost:3000/" } },
+    { "name": "GET /api/tasks", "request": { "method": "GET", "url": "http://localhost:3000/api/tasks" } },
+    { "name": "GET /api/tasks?status=todo", "request": { "method": "GET", "url": "http://localhost:3000/api/tasks?status=todo" } },
+    { "name": "GET /api/tasks/:id", "request": { "method": "GET", "url": "http://localhost:3000/api/tasks/1" } },
+    {
+      "name": "POST /api/tasks",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"New task\",\"status\":\"todo\",\"priority\":\"high\"}" },
+        "url": "http://localhost:3000/api/tasks"
+      }
+    },
+    {
+      "name": "PUT /api/tasks/:id",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Replaced\",\"status\":\"doing\",\"priority\":\"low\"}" },
+        "url": "http://localhost:3000/api/tasks/1"
+      }
+    },
+    {
+      "name": "PATCH /api/tasks/:id",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"status\":\"done\"}" },
+        "url": "http://localhost:3000/api/tasks/1"
+      }
+    },
+    { "name": "DELETE /api/tasks/:id", "request": { "method": "DELETE", "url": "http://localhost:3000/api/tasks/5" } },
+    {
+      "name": "ERR Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{bad json" },
+        "url": "http://localhost:3000/api/tasks"
+      }
+    },
+    {
+      "name": "ERR Validation (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"\"}" },
+        "url": "http://localhost:3000/api/tasks"
+      }
+    },
+    { "name": "ERR Not Found Record (404)", "request": { "method": "GET", "url": "http://localhost:3000/api/tasks/99999" } },
+    { "name": "ERR Method Not Allowed (405)", "request": { "method": "DELETE", "url": "http://localhost:3000/api/tasks" } },
+    { "name": "ERR Unknown Path (404)", "request": { "method": "GET", "url": "http://localhost:3000/api/unknown" } }
+  ]
+}
