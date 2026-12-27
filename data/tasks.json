@@ -1,0 +1,7 @@
+﻿[
+  { "id": 1, "title": "Prepare MVC architecture", "status": "todo", "priority": "high" },
+  { "id": 2, "title": "Implement requestId middleware", "status": "doing", "priority": "medium" },
+  { "id": 3, "title": "Write logger middleware", "status": "done", "priority": "low" },
+  { "id": 4, "title": "Add Express 5 error handler", "status": "todo", "priority": "high" },
+  { "id": 5, "title": "Export Postman collection", "status": "todo", "priority": "medium" }
+]
