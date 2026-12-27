@@ -11,7 +11,7 @@ export class TasksModel {
 
   async readAll() {
     const raw = await fs.readFile(this.filePath, "utf8");
-    return JSON.parse(raw);
+    return JSON.parse(raw.replace(/^\uFEFF/, ""));
   }
 
   async writeAll(items) {

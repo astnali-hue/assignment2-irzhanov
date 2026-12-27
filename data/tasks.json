@@ -1,4 +1,4 @@
-﻿[
+[
   { "id": 1, "title": "Prepare MVC architecture", "status": "todo", "priority": "high" },
   { "id": 2, "title": "Implement requestId middleware", "status": "doing", "priority": "medium" },
   { "id": 3, "title": "Write logger middleware", "status": "done", "priority": "low" },
